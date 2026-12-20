@@ -17,6 +17,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
         <activity android:name=".LebenActivity" android:exported="true" android:label="Mein Leben"
             android:icon="@mipmap/ic_leben" android:taskAffinity="de.jm.entwicklung.leben"
@@ -25,6 +26,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
         <activity android:name=".KundenActivity" android:exported="true" android:label="Kunden"
             android:icon="@mipmap/ic_kunden" android:taskAffinity="de.jm.entwicklung.kunden"
@@ -33,6 +35,9 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
+        <activity android:name=".UpdateActivity" android:exported="true" android:label="Update"
+            android:icon="@mipmap/ic_update" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" />
     </application>
 </manifest>
