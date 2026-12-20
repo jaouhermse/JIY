@@ -52,7 +52,8 @@ public abstract class LockActivity extends FragmentActivity {
                 .setShowTitle(true)
                 .setUrlBarHidingEnabled(true)
                 .build();
-        tab.launchUrl(this, Uri.parse(BASE + "?app=" + appKey()));
+        String k = appKey();
+        tab.launchUrl(this, Uri.parse(k.startsWith("https://") ? k : BASE + "?app=" + k));
         finish();
     }
 }
