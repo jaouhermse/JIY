@@ -1,5 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="jm" android:enabled="true"
+        android:icon="@mipmap/ic_jm"
+        android:shortcutShortLabel="@string/jm_short"
+        android:shortcutLongLabel="@string/jm_long">
+        <intent android:action="android.intent.action.VIEW"
+            android:targetPackage="de.jm.entwicklung"
+            android:targetClass="de.jm.entwicklung.JmActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="leben" android:enabled="true"
+        android:icon="@mipmap/ic_leben"
+        android:shortcutShortLabel="@string/leben_short"
+        android:shortcutLongLabel="@string/leben_long">
+        <intent android:action="android.intent.action.VIEW"
+            android:targetPackage="de.jm.entwicklung"
+            android:targetClass="de.jm.entwicklung.LebenActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="kunden" android:enabled="true"
+        android:icon="@mipmap/ic_kunden"
+        android:shortcutShortLabel="@string/kunden_short"
+        android:shortcutLongLabel="@string/kunden_long">
+        <intent android:action="android.intent.action.VIEW"
+            android:targetPackage="de.jm.entwicklung"
+            android:targetClass="de.jm.entwicklung.KundenActivity" />
+    </shortcut>
     <shortcut android:shortcutId="update" android:enabled="true"
         android:icon="@mipmap/ic_update"
         android:shortcutShortLabel="@string/upd_short"

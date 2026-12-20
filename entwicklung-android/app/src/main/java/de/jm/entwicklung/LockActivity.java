@@ -21,6 +21,7 @@ public abstract class LockActivity extends FragmentActivity {
     static final String BASE = "https://script.google.com/macros/s/AKfycby_KIF-yY3uqglnjq0boasGVTx9gp3td-_rE7HuWiM99ZHNgxTNlPFXBfcg-DQId5-L/exec";
 
     protected abstract String appKey();
+    protected boolean needBio() { return true; }
 
     private volatile boolean updateDa = false;
 
@@ -31,6 +32,7 @@ public abstract class LockActivity extends FragmentActivity {
         if (System.currentTimeMillis() - sp.getLong("last", 0) > 6 * 3600_000L) {
             new Thread(() -> { int rv = UpdateActivity.remoteVersion(); if (rv > 0) sp.edit().putLong("last", System.currentTimeMillis()).apply(); updateDa = rv > BuildConfig.VERSION_CODE; }).start();
         }
+        if (!needBio()) { open(); return; }
         int auth = BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL;
         if (BiometricManager.from(this).canAuthenticate(auth) != BiometricManager.BIOMETRIC_SUCCESS) {
             Toast.makeText(this, "Bitte zuerst eine Bildschirmsperre (PIN oder Fingerabdruck) einrichten.", Toast.LENGTH_LONG).show();

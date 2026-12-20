@@ -1,4 +1,10 @@
 <resources>
     <string name="upd_short">Update</string>
     <string name="upd_long">App aktualisieren</string>
+    <string name="jm_short">JM</string>
+    <string name="jm_long">JM – Karriere</string>
+    <string name="leben_short">Mein Leben</string>
+    <string name="leben_long">Mein Leben</string>
+    <string name="kunden_short">Kunden</string>
+    <string name="kunden_long">Kunden</string>
 </resources>
