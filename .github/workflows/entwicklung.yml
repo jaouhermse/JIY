@@ -31,13 +31,15 @@ jobs:
         run: gradle -p entwicklung-android assembleRelease --no-daemon --stacktrace
       - if: always()
         run: rm -f "$RUNNER_TEMP/jiy.jks"
-      - run: cp entwicklung-android/app/build/outputs/apk/release/app-release.apk Entwicklung.apk
+      - run: |
+          cp entwicklung-android/app/build/outputs/apk/release/app-release.apk Entwicklung.apk
+          echo "${{ github.run_number }}" > version.txt
       - name: Release "entwicklung-apk" aktualisieren
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete entwicklung-apk --yes --cleanup-tag || true
-          gh release create entwicklung-apk Entwicklung.apk --target "$GITHUB_SHA" \
+          gh release create entwicklung-apk Entwicklung.apk version.txt --target "$GITHUB_SHA" \
             --title "Entwicklung (JM + Mein Leben)" \
             --notes "Build ${{ github.run_number }}: zwei App-Symbole (JM, Mein Leben), Öffnen nur mit Fingerabdruck/Handy-PIN und Google-Anmeldung." \
             --latest=false

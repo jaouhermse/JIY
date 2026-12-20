@@ -22,9 +22,15 @@ public abstract class LockActivity extends FragmentActivity {
 
     protected abstract String appKey();
 
+    private volatile boolean updateDa = false;
+
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        android.content.SharedPreferences sp = getSharedPreferences("upd", MODE_PRIVATE);
+        if (System.currentTimeMillis() - sp.getLong("last", 0) > 6 * 3600_000L) {
+            new Thread(() -> { int rv = UpdateActivity.remoteVersion(); if (rv > 0) sp.edit().putLong("last", System.currentTimeMillis()).apply(); updateDa = rv > BuildConfig.VERSION_CODE; }).start();
+        }
         int auth = BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL;
         if (BiometricManager.from(this).canAuthenticate(auth) != BiometricManager.BIOMETRIC_SUCCESS) {
             Toast.makeText(this, "Bitte zuerst eine Bildschirmsperre (PIN oder Fingerabdruck) einrichten.", Toast.LENGTH_LONG).show();
@@ -47,6 +53,14 @@ public abstract class LockActivity extends FragmentActivity {
     }
 
     private void open() {
+        if (updateDa) {
+            new android.app.AlertDialog.Builder(this).setTitle("Update verfügbar")
+                .setMessage("Eine neue Version ist da. Jetzt installieren? Deine Daten bleiben erhalten.")
+                .setPositiveButton("Installieren", (d, w) -> { startActivity(new android.content.Intent(this, UpdateActivity.class)); finish(); })
+                .setNegativeButton("Später", (d, w) -> { updateDa = false; open(); })
+                .setCancelable(false).show();
+            return;
+        }
         CustomTabsIntent tab = new CustomTabsIntent.Builder()
                 .setDefaultColorSchemeParams(new CustomTabColorSchemeParams.Builder().setToolbarColor(0xFF12141A).build())
                 .setShowTitle(true)

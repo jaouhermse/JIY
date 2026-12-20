@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <queries>
         <intent><action android:name="android.support.customtabs.action.CustomTabsService" /></intent>
     </queries>
@@ -38,6 +39,6 @@
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
         <activity android:name=".UpdateActivity" android:exported="true" android:label="Update"
-            android:icon="@mipmap/ic_update" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" />
+            android:icon="@mipmap/ic_update" android:theme="@android:style/Theme.Material.Light.Dialog" android:launchMode="singleTop" android:excludeFromRecents="true" />
     </application>
 </manifest>
