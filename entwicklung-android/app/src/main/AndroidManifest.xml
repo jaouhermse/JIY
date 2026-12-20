@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <queries>
+        <intent><action android:name="android.support.customtabs.action.CustomTabsService" /></intent>
+    </queries>
+    <application
+        android:label="Entwicklung"
+        android:icon="@mipmap/ic_jm"
+        android:allowBackup="false"
+        android:supportsRtl="true">
+        <activity android:name=".JmActivity" android:exported="true" android:label="JM"
+            android:icon="@mipmap/ic_jm" android:taskAffinity="de.jm.entwicklung.jm"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".LebenActivity" android:exported="true" android:label="Mein Leben"
+            android:icon="@mipmap/ic_leben" android:taskAffinity="de.jm.entwicklung.leben"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,39 @@
+plugins { id 'com.android.application' }
+
+def runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+
+android {
+    namespace 'de.jm.entwicklung'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "de.jm.entwicklung"
+        minSdk 26
+        targetSdk 34
+        versionCode runNumber
+        versionName "1.0." + runNumber
+    }
+
+    signingConfigs {
+        rel {
+            // Gleicher Schlüssel wie JIY – kommt nur aus den GitHub-Secrets
+            storeFile file(System.getenv("JIY_KEYSTORE") ?: "release.keystore")
+            storePassword System.getenv("JIY_KEYSTORE_PASSWORD")
+            keyAlias "jiy"
+            keyPassword System.getenv("JIY_KEYSTORE_PASSWORD")
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.rel }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+
+dependencies {
+    implementation "androidx.biometric:biometric:1.1.0"
+    implementation "androidx.browser:browser:1.8.0"
+}
