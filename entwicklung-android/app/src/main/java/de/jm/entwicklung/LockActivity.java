@@ -48,7 +48,7 @@ public abstract class LockActivity extends FragmentActivity {
 
     private void open() {
         CustomTabsIntent tab = new CustomTabsIntent.Builder()
-                .setDefaultColorSchemeParams(new CustomTabColorSchemeParams.Builder().setToolbarColor(0xFF00A862).build())
+                .setDefaultColorSchemeParams(new CustomTabColorSchemeParams.Builder().setToolbarColor(0xFF12141A).build())
                 .setShowTitle(true)
                 .setUrlBarHidingEnabled(true)
                 .build();
